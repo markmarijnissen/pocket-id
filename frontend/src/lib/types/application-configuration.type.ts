@@ -9,6 +9,7 @@ export type AppConfig = {
 	allowUserSignups: 'disabled' | 'withToken' | 'open';
 	emailLoginCodes: 'disabled' | 'enabled' | 'optIn';
 	emailLoginCodesForAdmins: boolean;
+	emailLoginCodesPlacement: 'otherWays' | 'signInPage';
 	deviceLoginEnabled: boolean;
 	emailVerification: 'disabled' | 'optional' | 'required';
 	ldapEnabled: boolean;

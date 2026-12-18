@@ -225,6 +225,7 @@ func TestValidationResponseUsesAppConfigTypeMessages(t *testing.T) {
 
 		EmailLoginCodes:          "disabled",
 		EmailLoginCodesForAdmins: "false",
+		EmailLoginCodesPlacement: "otherWays",
 		EmailVerification:        "disabled",
 		AutoCreateClientSecret:   "true",
 	}

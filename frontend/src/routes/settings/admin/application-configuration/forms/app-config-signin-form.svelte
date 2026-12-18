@@ -34,6 +34,7 @@
 		webauthnAttestation: z.enum(['none', 'verified', 'l1', 'l2', 'l3']),
 		emailLoginCodes: z.enum(['disabled', 'enabled', 'optIn']),
 		emailLoginCodesForAdmins: z.boolean(),
+		emailLoginCodesPlacement: z.enum(['otherWays', 'signInPage']),
 		deviceLoginEnabled: z.boolean(),
 		sessionDuration: z
 			.number()
@@ -121,6 +122,19 @@
 		}
 	];
 
+	const loginCodePlacementOptions = [
+		{
+			value: 'otherWays' as const,
+			label: m.config_login_codes_placement_other_ways(),
+			description: m.config_login_codes_placement_other_ways_description()
+		},
+		{
+			value: 'signInPage' as const,
+			label: m.config_login_codes_placement_sign_in_page(),
+			description: m.config_login_codes_placement_sign_in_page_description()
+		}
+	];
+
 	const formStore = createForm(formSchema, pickSchemaValues(formSchema, appConfig));
 	const inputs = formStore.inputs;
 
@@ -135,7 +149,21 @@
 	trackFormChanges(() => formStore, callback);
 </script>
 
-{#snippet includeAdmins()}
+{#snippet loginCodeOptionsNested()}
+	<SettingRow
+		title={m.config_login_codes_placement()}
+		description={m.config_login_codes_placement_description()}
+		envOverride={envOverrides.has('emailLoginCodesPlacement')}
+	>
+		{#snippet control(props)}
+			<OptionSelect
+				{...props}
+				value={$inputs.emailLoginCodesPlacement.value}
+				options={loginCodePlacementOptions}
+				onValueChange={(v) => ($inputs.emailLoginCodesPlacement.value = v)}
+			/>
+		{/snippet}
+	</SettingRow>
 	<SettingRow
 		title={m.config_login_codes_include_admins()}
 		description={m.config_login_codes_include_admins_description()}
@@ -236,7 +264,7 @@
 			risk={!loginCodesLocked}
 			icon={HashIcon}
 			envOverride={envOverrides.has('emailLoginCodes')}
-			nested={$inputs.emailLoginCodes.value !== 'disabled' ? includeAdmins : undefined}
+			nested={$inputs.emailLoginCodes.value !== 'disabled' ? loginCodeOptionsNested : undefined}
 		>
 			{#snippet control(props)}
 				<OptionSelect

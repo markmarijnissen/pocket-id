@@ -28,6 +28,12 @@ const (
 	EmailLoginCodesOptIn    = "optIn"
 )
 
+// Where the sign-in page offers login codes by email: under the other ways to sign in, or below the passkey button
+const (
+	EmailLoginCodesPlacementOtherWays  = "otherWays"
+	EmailLoginCodesPlacementSignInPage = "signInPage"
+)
+
 const redactedValue = "XXXXXXXXXX"
 
 type AppConfigModel struct {
@@ -84,6 +90,7 @@ type AppConfigModel struct {
 	// Other ways to sign in
 	EmailLoginCodes          AppConfigValue `json:"emailLoginCodes" env:"EMAIL_LOGIN_CODES" public:"true"`
 	EmailLoginCodesForAdmins AppConfigValue `json:"emailLoginCodesForAdmins" env:"EMAIL_LOGIN_CODES_FOR_ADMINS" type:"bool" public:"true"`
+	EmailLoginCodesPlacement AppConfigValue `json:"emailLoginCodesPlacement" env:"EMAIL_LOGIN_CODES_PLACEMENT" public:"true"`
 	DeviceLoginEnabled       AppConfigValue `json:"deviceLoginEnabled" env:"DEVICE_LOGIN_ENABLED" type:"bool" public:"true"`
 	// OIDC
 	CIMDURLAllowlist       AppConfigValue `json:"cimdUrlAllowlist" env:"CIMD_URL_ALLOWLIST"` // JSON-encoded array of strings
@@ -195,6 +202,7 @@ func getDefaultConfig() *AppConfigModel {
 		// Other ways to sign in
 		EmailLoginCodes:          EmailLoginCodesDisabled,
 		EmailLoginCodesForAdmins: "false",
+		EmailLoginCodesPlacement: EmailLoginCodesPlacementOtherWays,
 		DeviceLoginEnabled:       "true",
 		// OIDC
 		CIMDURLAllowlist:       "[]",

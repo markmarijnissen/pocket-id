@@ -62,6 +62,7 @@ type AppConfigUpdateDto struct {
 	DeviceLoginEnabled                 string `json:"deviceLoginEnabled" binding:"required,boolean_string"`
 	EmailLoginCodes                    string `json:"emailLoginCodes" binding:"required,oneof=disabled enabled optIn,needs_smtp"`
 	EmailLoginCodesForAdmins           string `json:"emailLoginCodesForAdmins" binding:"required,boolean_string"`
+	EmailLoginCodesPlacement           string `json:"emailLoginCodesPlacement" binding:"required,oneof=otherWays signInPage"`
 	EmailVerification                  string `json:"emailVerification" binding:"required,oneof=disabled optional required,email_verification"`
 	CIMDURLAllowlist                   string `json:"cimdUrlAllowlist" binding:"omitempty,cimd_url_allowlist"`
 	AutoCreateClientSecret             string `json:"autoCreateClientSecret" binding:"required,boolean_string"`
